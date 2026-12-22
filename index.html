@@ -1,0 +1,1538 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>疾風選車 AeroDrive | 精選車款線上展示與訂購平台</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Noto Sans TC -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+TC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#0F172A',
+                        graphite: '#1E293B',
+                        silver: '#F1F5F9',
+                        royal: '#1D4ED8',
+                        royalHover: '#1E40AF',
+                        electric: '#3B82F6',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #F8FAFC;
+            color: #0F172A;
+            font-family: 'Inter', 'Noto Sans TC', sans-serif;
+            overflow-x: hidden;
+        }
+        .fade-in {
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .hero-gradient {
+            background: linear-gradient(105deg, rgba(15, 23, 42, 0.92) 0%, rgba(15, 23, 42, 0.65) 55%, rgba(15, 23, 42, 0.25) 100%);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- 頂部公告與優惠碼提示列 -->
+    <div class="bg-obsidian text-slate-200 text-xs sm:text-sm py-2 px-4 text-center relative z-50 border-b border-slate-800">
+        <span><i class="fa-solid fa-bolt text-electric mr-1.5"></i>線上預約訂車禮遇：結帳輸入 <button onclick="copyCoupon('WELCOME9')" class="font-bold text-blue-300 underline hover:text-white transition mx-1">WELCOME9</button> 享訂金/車價 9 折；或輸入 <button onclick="copyCoupon('SAVE5000')" class="font-bold text-blue-300 underline hover:text-white transition mx-1">SAVE5000</button> 現折 NT$5,000</span>
+    </div>
+
+    <!-- 頂部固定導航列 -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20 gap-2 sm:gap-4">
+                
+                <!-- 手機版漢堡選單按鈕 -->
+                <button onclick="toggleMobileMenu()" class="lg:hidden p-2 text-obsidian hover:text-royal rounded-lg focus:outline-none" aria-label="開啟選單">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+
+                <!-- 品牌 Logo -->
+                <a href="javascript:void(0)" onclick="navigateTo('home')" class="flex items-center gap-2.5 shrink-0 group">
+                    <div class="w-10 h-10 rounded-xl bg-obsidian text-white flex items-center justify-center shadow-sm group-hover:bg-royal transition">
+                        <i class="fa-solid fa-gauge-high text-lg text-electric group-hover:text-white transition"></i>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-extrabold text-base sm:text-lg tracking-wide leading-tight text-obsidian">疾風選車</span>
+                        <span class="text-[10px] tracking-[0.22em] text-slate-500 font-semibold uppercase leading-tight">AeroDrive</span>
+                    </div>
+                </a>
+
+                <!-- 桌機版導航選單 -->
+                <nav class="hidden lg:flex items-center space-x-1">
+                    <button onclick="navigateTo('home')" class="nav-link px-3 py-2 rounded-lg text-sm font-semibold transition hover:text-royal hover:bg-slate-100" data-page="home">首頁</button>
+                    <button onclick="navigateTo('shop')" class="nav-link px-3 py-2 rounded-lg text-sm font-semibold transition hover:text-royal hover:bg-slate-100" data-page="shop">精選車款</button>
+                    <button onclick="navigateTo('about')" class="nav-link px-3 py-2 rounded-lg text-sm font-semibold transition hover:text-royal hover:bg-slate-100" data-page="about">關於我們</button>
+                    <button onclick="navigateTo('contact')" class="nav-link px-3 py-2 rounded-lg text-sm font-semibold transition hover:text-royal hover:bg-slate-100" data-page="contact">聯絡我們</button>
+                    <button onclick="navigateTo('orders')" class="nav-link px-3 py-2 rounded-lg text-sm font-semibold transition hover:text-royal hover:bg-slate-100" data-page="orders">訂單管理</button>
+                </nav>
+
+                <!-- 即時搜尋框 (桌機顯示) -->
+                <div class="hidden md:flex items-center relative flex-1 max-w-xs mx-2">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3 text-slate-400 text-sm"></i>
+                    <input type="text" id="desktop-search-input" oninput="handleGlobalSearch(this.value)" placeholder="搜尋車款、品牌、年份..." class="w-full pl-9 pr-4 py-2 text-sm bg-slate-100 border border-slate-200 rounded-full focus:outline-none focus:ring-2 focus:ring-royal/25 focus:border-royal focus:bg-white transition">
+                </div>
+
+                <!-- 右側功能按鈕群 -->
+                <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+                    <!-- 價格顯示模式切換 (預約訂金 / 參考車價) -->
+                    <button onclick="togglePriceMode()" id="price-mode-btn" class="hidden xl:flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs font-semibold text-obsidian hover:border-royal hover:text-royal transition" title="切換顯示全額車價或預約訂車金">
+                        <i class="fa-solid fa-tag text-royal"></i>
+                        <span id="price-mode-label">顯示：預約訂車金</span>
+                    </button>
+
+                    <!-- 多幣種切換 -->
+                    <button onclick="toggleCurrency()" id="currency-btn" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-bold text-obsidian hover:border-royal hover:text-royal transition shadow-xs" title="切換幣別">
+                        TWD NT$
+                    </button>
+
+                    <!-- 購物車／訂車清單按鈕 -->
+                    <button onclick="openCartDrawer()" class="relative px-3 py-2 rounded-xl bg-obsidian text-white hover:bg-royal transition shadow-sm flex items-center gap-2" aria-label="開啟訂車清單">
+                        <i class="fa-solid fa-car-side text-sm"></i>
+                        <span class="hidden sm:inline text-xs font-semibold">訂車清單</span>
+                        <span id="cart-badge" class="absolute -top-1.5 -right-1.5 bg-royal text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center border-2 border-white">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 手機版下拉選單 -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 pt-3 pb-5 space-y-3 shadow-xl">
+            <div class="relative">
+                <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                <input type="text" id="mobile-search-input" oninput="handleGlobalSearch(this.value)" placeholder="搜尋車款、品牌、年份..." class="w-full pl-9 pr-4 py-2 text-sm bg-slate-100 border border-slate-200 rounded-xl focus:outline-none focus:border-royal">
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+                <button onclick="navigateTo('home'); toggleMobileMenu()" class="text-left px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200/70 text-sm font-semibold">首頁</button>
+                <button onclick="navigateTo('shop'); toggleMobileMenu()" class="text-left px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200/70 text-sm font-semibold">精選車款</button>
+                <button onclick="navigateTo('about'); toggleMobileMenu()" class="text-left px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200/70 text-sm font-semibold">關於我們</button>
+                <button onclick="navigateTo('contact'); toggleMobileMenu()" class="text-left px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200/70 text-sm font-semibold">聯絡我們</button>
+                <button onclick="navigateTo('orders'); toggleMobileMenu()" class="col-span-2 text-left px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200/70 text-sm font-semibold flex justify-between items-center">
+                    <span>訂單管理與狀態處理</span>
+                    <i class="fa-solid fa-chevron-right text-xs text-slate-400"></i>
+                </button>
+            </div>
+            <button onclick="togglePriceMode()" class="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-blue-50 text-royal text-sm font-semibold border border-blue-200">
+                <i class="fa-solid fa-repeat"></i>
+                <span id="mobile-price-mode-label">目前顯示：預約訂車金（點擊切換全額車價）</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- 主要內容區域 (SPA 動態切換) -->
+    <main id="app-content" class="flex-1 w-full"></main>
+
+    <!-- 頁尾 Footer -->
+    <footer class="bg-obsidian text-slate-300 mt-16 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="space-y-4">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-xl bg-royal text-white flex items-center justify-center">
+                            <i class="fa-solid fa-gauge-high"></i>
+                        </div>
+                        <span class="font-extrabold text-lg text-white">疾風選車 AeroDrive</span>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed">提供原廠級認證檢測、透明車況履歷與一站式線上預約訂車服務，讓您輕鬆入主理想座駕。</p>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-4 text-sm tracking-wider uppercase">展示中心導覽</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><button onclick="navigateTo('home')" class="hover:text-blue-400 transition">首頁總覽</button></li>
+                        <li><button onclick="navigateTo('shop')" class="hover:text-blue-400 transition">精選車款（12 台現車）</button></li>
+                        <li><button onclick="navigateTo('about')" class="hover:text-blue-400 transition">關於疾風選車</button></li>
+                        <li><button onclick="navigateTo('contact')" class="hover:text-blue-400 transition">預約賞車 / 聯絡我們</button></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-4 text-sm tracking-wider uppercase">購車服務</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><button onclick="navigateTo('orders')" class="hover:text-blue-400 transition">訂單查詢與進度管理</button></li>
+                        <li><button onclick="openCartDrawer()" class="hover:text-blue-400 transition">預約訂車清單結帳</button></li>
+                        <li class="text-slate-400">支援展示中心自取 / 全台專車託運</li>
+                        <li class="text-slate-400">第三方 200 項認證檢測報告</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-4 text-sm tracking-wider uppercase">旗艦展示中心</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li><i class="fa-solid fa-location-dot w-5 text-electric"></i>高雄市前鎮區中華五路 789 號</li>
+                        <li><i class="fa-solid fa-phone w-5 text-electric"></i>(07) 812-6688</li>
+                        <li><i class="fa-solid fa-envelope w-5 text-electric"></i>service@aerodrive.tw</li>
+                        <li><i class="fa-regular fa-clock w-5 text-electric"></i>每日 10:00 - 20:30（全年無休）</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-slate-800 mt-10 pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500 gap-2">
+                <p>&copy; 2026 疾風選車 AeroDrive. 本網站為精選車款線上購物網站展示用途。</p>
+                <div class="flex gap-3">
+                    <span class="px-2.5 py-1 bg-slate-800 rounded text-slate-400">TWD / USD 多幣種</span>
+                    <span class="px-2.5 py-1 bg-slate-800 rounded text-slate-400">Responsive SPA</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 右側滑出式購物車／訂車清單抽屜 -->
+    <div id="cart-backdrop" onclick="closeCartDrawer()" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden opacity-0 transition-opacity"></div>
+    <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="p-5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+            <h2 class="text-lg font-bold text-obsidian flex items-center gap-2">
+                <i class="fa-solid fa-car-side text-royal"></i>
+                預約訂車清單
+                <span id="drawer-cart-count" class="text-xs font-semibold text-royal bg-blue-100 px-2.5 py-0.5 rounded-full">0 台</span>
+            </h2>
+            <button onclick="closeCartDrawer()" class="p-2 text-slate-400 hover:text-obsidian rounded-lg hover:bg-slate-200 transition">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+        </div>
+
+        <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-4">
+            <!-- JS 動態渲染 -->
+        </div>
+
+        <div id="cart-footer" class="p-5 border-t border-slate-200 bg-slate-50 space-y-4">
+            <!-- 優惠券輸入 -->
+            <div class="flex gap-2">
+                <input type="text" id="coupon-input" placeholder="優惠碼 (WELCOME9 / SAVE5000)" class="flex-1 px-3 py-2 text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:border-royal uppercase">
+                <button onclick="applyCoupon()" class="px-4 py-2 bg-obsidian text-white text-sm font-semibold rounded-xl hover:bg-royal transition shrink-0">套用</button>
+            </div>
+            <div id="coupon-message" class="text-xs hidden"></div>
+
+            <!-- 金額明細 -->
+            <div class="space-y-1.5 text-sm">
+                <div class="flex justify-between text-slate-600">
+                    <span>項目小計（<span id="cart-mode-hint">預約訂車金</span>）</span>
+                    <span id="cart-subtotal">NT$ 0</span>
+                </div>
+                <div id="cart-discount-row" class="flex justify-between text-emerald-700 font-semibold hidden">
+                    <span>優惠折扣 (<span id="applied-coupon-code"></span>) <button onclick="removeCoupon()" class="text-xs text-slate-400 underline ml-1">移除</button></span>
+                    <span id="cart-discount">-NT$ 0</span>
+                </div>
+                <div class="flex justify-between text-slate-500 text-xs">
+                    <span>託運費用</span>
+                    <span>結帳時選擇配送方式計算</span>
+                </div>
+                <div class="flex justify-between text-base font-extrabold text-obsidian pt-2 border-t border-slate-200">
+                    <span>預估應付總額</span>
+                    <span id="cart-total" class="text-royal">NT$ 0</span>
+                </div>
+            </div>
+
+            <button onclick="goToCheckout()" id="checkout-btn" class="w-full py-3.5 bg-royal hover:bg-royalHover text-white font-bold rounded-xl shadow-md transition flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed">
+                <span>前往結帳與填寫資料</span>
+                <i class="fa-solid fa-arrow-right text-sm"></i>
+            </button>
+        </div>
+    </aside>
+
+    <!-- 單一車款詳情 Modal -->
+    <div id="car-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6">
+        <div class="bg-white w-full max-w-4xl rounded-3xl shadow-2xl overflow-hidden max-h-[92vh] flex flex-col relative fade-in">
+            <button onclick="closeCarModal()" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/95 text-obsidian shadow-md flex items-center justify-center hover:bg-royal hover:text-white transition">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <div id="car-modal-content" class="overflow-y-auto flex-1"></div>
+        </div>
+    </div>
+
+    <!-- 自訂 Toast 通知 -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- JavaScript 主程式 -->
+    <script>
+        // ==========================================
+        // 1. 狀態與車款資料 (State & Inventory)
+        // ==========================================
+        const EXCHANGE_RATE = 32; // 1 USD ≈ 32 TWD
+        const SHIPPING_FEE_DELIVERY = 6000; // 專車託運到府固定運費 NT$6,000
+
+        // 12 台精選車款，涵蓋 4 大分類
+        const CARS = [
+            {
+                id: 'c01',
+                name: 'Volkswagen Golf 280 eTSI Style',
+                brand: 'Volkswagen',
+                category: '掀背鋼砲',
+                year: 2024,
+                mileage: '8,200 km',
+                engine: '1.5L 渦輪增壓 + 48V 輕油電',
+                transmission: '7速 DSG 雙離合器自手排',
+                drive: '前輪驅動 (FF)',
+                power: '150 hp / 25.5 kgm',
+                fullPrice: 1128000,
+                deposit: 30000,
+                badge: '主打精選',
+                rating: 4.9,
+                image: 'https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=900&q=80',
+                desc: '兼具德系紮實底盤與日常節能表現的經典五門掀背車，搭載 IQ.Drive 智能駕駛輔助與數位化座艙，市區通勤與週末出遊皆游刃有餘。',
+                reviews: [
+                    { user: '陳先生', rating: 5, date: '2026-11-18', comment: '實車跟照片一樣新，48V 起步超級順暢，交車流程非常透明！' }
+                ]
+            },
+            {
+                id: 'c02',
+                name: 'Volkswagen Golf GTI Mk8',
+                brand: 'Volkswagen',
+                category: '掀背鋼砲',
+                year: 2024,
+                mileage: '6,500 km',
+                engine: '2.0L EA888 渦輪增壓',
+                transmission: '7速 DSG 雙離合器自手排',
+                drive: '前輪驅動 + VAQ 電子限滑差速器',
+                power: '245 hp / 37.8 kgm',
+                fullPrice: 1568000,
+                deposit: 50000,
+                badge: '熱賣',
+                rating: 5.0,
+                image: 'https://images.unsplash.com/photo-1619682817481-e994891cd1f5?auto=format&fit=crop&w=900&q=80',
+                desc: '鋼砲代名詞！經典格紋跑車座椅搭配 DCC 主動式底盤控制系統，彎道表現極為犀利，是熱血駕駛者最夢寐以求的日常戰駒。',
+                reviews: [
+                    { user: '林先生', rating: 5, date: '2026-12-02', comment: '聲浪與推背感無可挑剔，疾風選車的第三方認證報告讓人很安心。' }
+                ]
+            },
+            {
+                id: 'c03',
+                name: 'Volkswagen Golf R Variant',
+                brand: 'Volkswagen',
+                category: '掀背鋼砲',
+                year: 2023,
+                mileage: '12,400 km',
+                engine: '2.0L 渦輪增壓四缸',
+                transmission: '7速 DSG 雙離合器自手排',
+                drive: '4MOTION 全時四輪驅動',
+                power: '320 hp / 42.8 kgm',
+                fullPrice: 1988000,
+                deposit: 50000,
+                badge: '稀有釋出',
+                rating: 4.9,
+                image: 'https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?auto=format&fit=crop&w=900&q=80',
+                desc: '結合 320 匹強悍動力與旅行車寬敞後廂空間的終極性能猛獸，內建 R-Performance 扭力分配系統與甩尾模式。',
+                reviews: []
+            },
+            {
+                id: 'c04',
+                name: 'BMW 320i M Sport',
+                brand: 'BMW',
+                category: '性能轎跑',
+                year: 2024,
+                mileage: '9,100 km',
+                engine: '2.0L TwinPower Turbo',
+                transmission: '8速 Steptronic 運動化手自排',
+                drive: '後輪驅動 (FR)',
+                power: '184 hp / 30.6 kgm',
+                fullPrice: 2080000,
+                deposit: 50000,
+                badge: '熱賣',
+                rating: 4.9,
+                image: 'https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=900&q=80',
+                desc: '標配 M Sport 空力套件與 50:50 完美前後配重，一體式曲面螢幕搭配最新 iDrive 系統，展現豪華運動房車的絕佳操控。',
+                reviews: [
+                    { user: '王小姐', rating: 5, date: '2026-10-25', comment: '外型超級帥氣，線上預約訂車後專人專車送到府，服務一百分！' }
+                ]
+            },
+            {
+                id: 'c05',
+                name: 'Mercedes-Benz C200 Avantgarde',
+                brand: 'Mercedes-Benz',
+                category: '性能轎跑',
+                year: 2023,
+                mileage: '14,800 km',
+                engine: '1.5L 渦輪增壓 + 48V ISG',
+                transmission: '9G-Tronic 九速手自排',
+                drive: '後輪驅動 (FR)',
+                power: '204 hp / 30.6 kgm',
+                fullPrice: 2150000,
+                deposit: 50000,
+                badge: '原廠認證',
+                rating: 4.8,
+                image: 'https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=900&q=80',
+                desc: '承襲 S-Class 奢華內裝設計語言，64 色環景氣氛燈與直立式觸控螢幕營造頂級商務與個人駕馭氛圍。',
+                reviews: []
+            },
+            {
+                id: 'c06',
+                name: 'Audi A4 Sedan 40 TFSI',
+                brand: 'Audi',
+                category: '性能轎跑',
+                year: 2023,
+                mileage: '16,200 km',
+                engine: '2.0L 渦輪增壓 + 12V 輕油電',
+                transmission: '7速 S tronic 雙離合器',
+                drive: '前輪驅動 (FF)',
+                power: '204 hp / 32.6 kgm',
+                fullPrice: 1790000,
+                deposit: 40000,
+                badge: '',
+                rating: 4.7,
+                image: 'https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=900&q=80',
+                desc: '俐落 Matrix 矩陣式 LED 頭燈與全數位虛擬座艙，車室隔音表現同級頂尖，是低調內斂品味人士的首選。',
+                reviews: []
+            },
+            {
+                id: 'c07',
+                name: 'Volvo XC60 B5 Momentum',
+                brand: 'Volvo',
+                category: '都會休旅',
+                year: 2024,
+                mileage: '10,500 km',
+                engine: '2.0L 渦輪增壓 + 48V 輕油電',
+                transmission: '8速 Geartronic 手自排',
+                drive: 'AWD 全輪驅動',
+                power: '250 hp / 35.7 kgm',
+                fullPrice: 2090000,
+                deposit: 50000,
+                badge: '熱賣',
+                rating: 4.9,
+                image: 'https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=900&q=80',
+                desc: '北歐斯堪地那維亞極簡美學，標配最高等級主被動安全科技與 CleanZone 純淨車室系統，守護全家人每趟旅程。',
+                reviews: []
+            },
+            {
+                id: 'c08',
+                name: 'Lexus NX 200 豪華版',
+                brand: 'Lexus',
+                category: '都會休旅',
+                year: 2024,
+                mileage: '7,300 km',
+                engine: '2.0L 自然進氣',
+                transmission: 'Direct Shift-CVT 模擬10速',
+                drive: '前輪驅動 (FF)',
+                power: '173 hp / 21.0 kgm',
+                fullPrice: 1620000,
+                deposit: 40000,
+                badge: '保值首選',
+                rating: 4.8,
+                image: 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=900&q=80',
+                desc: '極致妥善率與靜謐行車質感，寬敞後座與電子門把設計，兼顧家庭實用性與日系豪華風範。',
+                reviews: []
+            },
+            {
+                id: 'c09',
+                name: 'Mazda CX-5 20S Select Plus',
+                brand: 'Mazda',
+                category: '都會休旅',
+                year: 2023,
+                mileage: '18,900 km',
+                engine: '2.0L Skyactiv-G 自然進氣',
+                transmission: '6速手自排',
+                drive: '前輪驅動 (FF)',
+                power: '165 hp / 21.7 kgm',
+                fullPrice: 968000,
+                deposit: 25000,
+                badge: '',
+                rating: 4.7,
+                image: 'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=900&q=80',
+                desc: '魂動美學設計語彙與高質感皮質內裝，標配 BOSE 音響與 360 度環景，百萬內最具質感的進口都會休旅。',
+                reviews: []
+            },
+            {
+                id: 'c10',
+                name: 'Tesla Model 3 Highland RWD',
+                brand: 'Tesla',
+                category: '純電未來',
+                year: 2024,
+                mileage: '5,100 km',
+                engine: '後軸永磁同步單馬達',
+                transmission: '單速電動減速齒輪',
+                drive: '後輪驅動 (RWD)',
+                power: 'WLTP 續航 513 km',
+                fullPrice: 1649000,
+                deposit: 40000,
+                badge: '熱賣',
+                rating: 4.9,
+                image: 'https://images.unsplash.com/photo-1560958089-b8a1929cea89?auto=format&fit=crop&w=900&q=80',
+                desc: '全新煥新版造型更低風阻，內建通風座椅、環艙氣氛燈與後座 8 吋觸控螢幕，靜音與懸吊舒適度全面升級。',
+                reviews: [
+                    { user: '張工程師', rating: 5, date: '2026-12-08', comment: '煥新版隔音進步超多，充一次電通勤一週還有剩，非常滿意！' }
+                ]
+            },
+            {
+                id: 'c11',
+                name: 'Porsche Taycan 4S',
+                brand: 'Porsche',
+                category: '純電未來',
+                year: 2023,
+                mileage: '11,200 km',
+                engine: '前後雙永磁同步馬達 (800V架構)',
+                transmission: '後軸 2 速電動變速箱',
+                drive: '四輪驅動 (AWD)',
+                power: '530 hp / 0-100 4.0秒',
+                fullPrice: 4380000,
+                deposit: 100000,
+                badge: '旗艦超跑',
+                rating: 5.0,
+                image: 'https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?auto=format&fit=crop&w=900&q=80',
+                desc: '純正保時捷純電靈魂！低重心底盤與氣壓懸吊提供無與倫比的過彎極限，800V 超高速充電讓長途旅行零焦慮。',
+                reviews: []
+            },
+            {
+                id: 'c12',
+                name: 'Hyundai IONIQ 5 EV600',
+                brand: 'Hyundai',
+                category: '純電未來',
+                year: 2024,
+                mileage: '6,800 km',
+                engine: '後軸單馬達 (E-GMP平台)',
+                transmission: '單速電動減速齒輪',
+                drive: '後輪驅動 (RWD)',
+                power: '225 hp / 續航 567 km',
+                fullPrice: 1599000,
+                deposit: 40000,
+                badge: '設計大獎',
+                rating: 4.8,
+                image: 'https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=900&q=80',
+                desc: '榮獲世界年度風雲車大獎，復古像素 LED 燈組搭配 3,000mm 超長軸距與 V2L 雙向供電，是最適合露營與家庭的純電休旅。',
+                reviews: []
+            }
+        ];
+
+        // 預設 3 筆歷史訂單（使用非管理者顧客帳號建立）
+        const DEFAULT_ORDERS = [
+            {
+                id: 'AD-20261202-01',
+                date: '2026-12-02 15:10',
+                customer: { name: '林哲宇', phone: '0928-112-334', email: 'cheyu@example.com', address: '高雄市前鎮區中華五路789號展示中心' },
+                items: [{ id: 'c02', name: 'Volkswagen Golf GTI Mk8', mode: '預約訂車金', price: 50000, qty: 1 }],
+                shippingMethod: '展示中心自取',
+                shippingFee: 0,
+                paymentMethod: '線上刷卡（模擬）',
+                coupon: 'WELCOME9',
+                discount: 5000,
+                total: 45000,
+                status: '已完成'
+            },
+            {
+                id: 'AD-20261211-02',
+                date: '2026-12-11 10:35',
+                customer: { name: '陳怡君', phone: '0933-887-654', email: 'yichun@example.com', address: '台中市西屯區台灣大道三段251號' },
+                items: [{ id: 'c10', name: 'Tesla Model 3 Highland RWD', mode: '預約訂車金', price: 40000, qty: 1 }],
+                shippingMethod: '專車託運到府',
+                shippingFee: 6000,
+                paymentMethod: '銀行轉帳匯款',
+                coupon: 'SAVE5000',
+                discount: 5000,
+                total: 41000,
+                status: '處理中 / 整備中'
+            },
+            {
+                id: 'AD-20261219-03',
+                date: '2026-12-19 18:40',
+                customer: { name: '張家豪', phone: '0911-556-778', email: 'chiahao@example.com', address: '台北市信義區松仁路90號' },
+                items: [{ id: 'c01', name: 'Volkswagen Golf 280 eTSI Style', mode: '預約訂車金', price: 30000, qty: 1 }],
+                shippingMethod: '專車託運到府',
+                shippingFee: 6000,
+                paymentMethod: '到店現金/刷卡',
+                coupon: '',
+                discount: 0,
+                total: 36000,
+                status: '待處理'
+            }
+        ];
+
+        // 應用程式全域狀態
+        let state = {
+            currentPage: 'home',
+            currency: 'TWD', // 'TWD' | 'USD'
+            priceMode: 'deposit', // 'deposit' (預約訂車金) | 'full' (參考全額車價)
+            searchQuery: '',
+            selectedCategory: '全部',
+            sortBy: 'default',
+            cart: JSON.parse(localStorage.getItem('ad_cart')) || [],
+            appliedCoupon: localStorage.getItem('ad_coupon') || '',
+            orders: JSON.parse(localStorage.getItem('ad_orders')) || DEFAULT_ORDERS,
+            customReviews: JSON.parse(localStorage.getItem('ad_reviews')) || {}
+        };
+
+        function saveState() {
+            localStorage.setItem('ad_cart', JSON.stringify(state.cart));
+            localStorage.setItem('ad_coupon', state.appliedCoupon);
+            localStorage.setItem('ad_orders', JSON.stringify(state.orders));
+            localStorage.setItem('ad_reviews', JSON.stringify(state.customReviews));
+        }
+
+        // ==========================================
+        // 2. 工具函式
+        // ==========================================
+        function formatPrice(twdAmount) {
+            if (state.currency === 'USD') {
+                return `$ ${Math.round(twdAmount / EXCHANGE_RATE).toLocaleString()}`;
+            }
+            return `NT$ ${Math.round(twdAmount).toLocaleString()}`;
+        }
+
+        function getCarDisplayPrice(car) {
+            return state.priceMode === 'deposit' ? car.deposit : car.fullPrice;
+        }
+
+        function handleImgError(img, label) {
+            img.onerror = null;
+            img.src = `https://placehold.co/800x520/1E293B/60A5FA?text=${encodeURIComponent(label)}`;
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const bgClass = type === 'success' ? 'bg-obsidian text-white' : (type === 'error' ? 'bg-red-700 text-white' : 'bg-royal text-white');
+            const icon = type === 'success' ? 'fa-circle-check text-blue-400' : (type === 'error' ? 'fa-circle-exclamation' : 'fa-tag');
+            toast.className = `${bgClass} px-4 py-3 rounded-xl shadow-xl text-sm font-medium flex items-center gap-2.5 fade-in pointer-events-auto border border-white/10`;
+            toast.innerHTML = `<i class="fa-solid ${icon}"></i><span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(8px)';
+                toast.style.transition = 'all 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 2800);
+        }
+
+        function copyCoupon(code) {
+            const el = document.createElement('input');
+            el.value = code;
+            document.body.appendChild(el);
+            el.select();
+            document.execCommand('copy');
+            document.body.removeChild(el);
+            showToast(`已複製優惠碼「${code}」，結帳時可折抵使用！`, 'info');
+        }
+
+        function renderStars(rating) {
+            let html = '<div class="flex items-center text-amber-400 text-xs gap-0.5">';
+            for (let i = 1; i <= 5; i++) {
+                html += i <= Math.round(rating) ? '<i class="fa-solid fa-star"></i>' : '<i class="fa-regular fa-star text-slate-300"></i>';
+            }
+            html += '</div>';
+            return html;
+        }
+
+        // ==========================================
+        // 3. 導航與全域切換
+        // ==========================================
+        function navigateTo(page) {
+            state.currentPage = page;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            renderPage();
+        }
+
+        function updateActiveNav() {
+            document.querySelectorAll('.nav-link').forEach(btn => {
+                if (btn.dataset.page === state.currentPage) {
+                    btn.classList.add('text-royal', 'bg-blue-50');
+                } else {
+                    btn.classList.remove('text-royal', 'bg-blue-50');
+                }
+            });
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        function toggleCurrency() {
+            state.currency = state.currency === 'TWD' ? 'USD' : 'TWD';
+            document.getElementById('currency-btn').textContent = state.currency === 'TWD' ? 'TWD NT$' : 'USD $';
+            renderPage();
+            renderCartDrawer();
+            showToast(`全站已切換為 ${state.currency} 計價`);
+        }
+
+        function togglePriceMode() {
+            state.priceMode = state.priceMode === 'deposit' ? 'full' : 'deposit';
+            const label = state.priceMode === 'deposit' ? '預約訂車金' : '參考全額車價';
+            const dLabel = document.getElementById('price-mode-label');
+            const mLabel = document.getElementById('mobile-price-mode-label');
+            if (dLabel) dLabel.textContent = `顯示：${label}`;
+            if (mLabel) mLabel.textContent = `目前顯示：${label}（點擊切換）`;
+            renderPage();
+            showToast(`顯示價格已切換為「${label}」`, 'info');
+        }
+
+        function handleGlobalSearch(query) {
+            state.searchQuery = query.trim();
+            const d = document.getElementById('desktop-search-input');
+            const m = document.getElementById('mobile-search-input');
+            if (d && d.value !== query) d.value = query;
+            if (m && m.value !== query) m.value = query;
+
+            if (state.currentPage !== 'shop') navigateTo('shop');
+            else renderCarGrid();
+        }
+
+        // ==========================================
+        // 4. 頁面渲染 (SPA Views)
+        // ==========================================
+        function renderPage() {
+            const app = document.getElementById('app-content');
+            switch (state.currentPage) {
+                case 'home': app.innerHTML = renderHomeView(); break;
+                case 'shop': app.innerHTML = renderShopView(); renderCarGrid(); break;
+                case 'about': app.innerHTML = renderAboutView(); break;
+                case 'contact': app.innerHTML = renderContactView(); break;
+                case 'orders': app.innerHTML = renderOrdersView(); break;
+                case 'checkout': app.innerHTML = renderCheckoutView(); break;
+            }
+            updateActiveNav();
+        }
+
+        // --- 首頁 ---
+        function renderHomeView() {
+            const featuredCars = CARS.filter(c => c.badge === '主打精選' || c.badge === '熱賣').slice(0, 4);
+            const categories = [
+                { name: '掀背鋼砲', desc: 'Golf / GTI / R 等操控經典', icon: 'fa-bolt' },
+                { name: '性能轎跑', desc: '德系豪華運動房車首選', icon: 'fa-flag-checkered' },
+                { name: '都會休旅', desc: '安全寬敞的家庭夥伴', icon: 'fa-mountain-sun' },
+                { name: '純電未來', desc: '零排放與超快充科技體驗', icon: 'fa-charging-station' }
+            ];
+
+            return `
+                <div class="fade-in">
+                    <!-- Hero Banner -->
+                    <section class="relative bg-obsidian text-white overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1600&q=80" alt="疾風選車旗艦展示中心" onerror="handleImgError(this, 'AeroDrive Showroom')" class="absolute inset-0 w-full h-full object-cover opacity-75">
+                        <div class="hero-gradient absolute inset-0"></div>
+                        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 lg:py-32">
+                            <div class="max-w-2xl space-y-6">
+                                <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-royal/30 border border-blue-400/40 text-blue-200 text-xs font-bold tracking-wider uppercase">
+                                    <i class="fa-solid fa-certificate"></i> 原廠級 200 項認證檢測
+                                </span>
+                                <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight">
+                                    駕馭未來，<br>遇見你的<span class="text-electric">理想座駕</span>
+                                </h1>
+                                <p class="text-slate-200 text-base sm:text-lg leading-relaxed">
+                                    疾風選車 AeroDrive 嚴選高質感認證車款，涵蓋掀背鋼砲、性能轎跑、都會休旅與純電未來。透明車況、彈性分期、支援線上預約訂車與專車託運到府。
+                                </p>
+                                <div class="flex flex-wrap gap-3 pt-2">
+                                    <button onclick="navigateTo('shop')" class="px-8 py-4 bg-royal hover:bg-royalHover text-white font-bold rounded-xl shadow-lg transition flex items-center gap-2">
+                                        <span>探索車款</span>
+                                        <i class="fa-solid fa-arrow-right"></i>
+                                    </button>
+                                    <button onclick="navigateTo('contact')" class="px-8 py-4 bg-white/10 hover:bg-white/20 backdrop-blur-xs text-white font-semibold rounded-xl border border-white/25 transition">
+                                        預約現場賞車
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- 四大核心優勢 -->
+                    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-10 relative z-10">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+                            ${[
+                                { icon: 'fa-shield-halved', title: '原廠認證', desc: '全車系通過 200 項專業技師檢測' },
+                                { icon: 'fa-file-contract', title: '透明車況', desc: '實車實價、完整里程與保養履歷' },
+                                { icon: 'fa-wallet', title: '彈性分期', desc: '最高 60 期低利貸款與多元付款' },
+                                { icon: 'fa-truck-fast', title: '全台配送', desc: '展示中心自取或專車託運到府' }
+                            ].map(f => `
+                                <div class="bg-white p-6 rounded-2xl shadow-lg border border-slate-100 flex items-start gap-4">
+                                    <div class="w-11 h-11 rounded-xl bg-blue-50 text-royal flex items-center justify-center text-lg shrink-0">
+                                        <i class="fa-solid ${f.icon}"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-bold text-obsidian text-base">${f.title}</h3>
+                                        <p class="text-xs text-slate-500 mt-1 leading-relaxed">${f.desc}</p>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </section>
+
+                    <!-- 四大車款分類 -->
+                    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                        <div class="mb-8">
+                            <h2 class="text-2xl sm:text-3xl font-extrabold text-obsidian">依車型探索</h2>
+                            <p class="text-sm text-slate-500 mt-1">12 台精選現車，四大主題分類任您挑選</p>
+                        </div>
+                        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+                            ${categories.map(c => `
+                                <button onclick="filterByCategory('${c.name}')" class="p-6 rounded-2xl bg-white border border-slate-200 hover:border-royal hover:shadow-lg transition text-left group">
+                                    <div class="w-12 h-12 rounded-xl bg-obsidian text-white group-hover:bg-royal flex items-center justify-center text-lg mb-4 transition">
+                                        <i class="fa-solid ${c.icon}"></i>
+                                    </div>
+                                    <h3 class="font-bold text-lg text-obsidian group-hover:text-royal transition">${c.name}</h3>
+                                    <p class="text-xs text-slate-500 mt-1">${c.desc}</p>
+                                </button>
+                            `).join('')}
+                        </div>
+                    </section>
+
+                    <!-- 主打車款推薦 -->
+                    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-10">
+                        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-2">
+                            <div>
+                                <h2 class="text-2xl sm:text-3xl font-extrabold text-obsidian">本月熱賣精選</h2>
+                                <p class="text-sm text-slate-500 mt-1">詢問度最高的 4 款主打車型</p>
+                            </div>
+                            <button onclick="navigateTo('shop')" class="text-sm font-bold text-royal hover:underline flex items-center gap-1 self-start sm:self-auto">
+                                查看全部 12 台車款 <i class="fa-solid fa-chevron-right text-xs"></i>
+                            </button>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                            ${featuredCars.map(car => renderCarCard(car)).join('')}
+                        </div>
+                    </section>
+                </div>
+            `;
+        }
+
+        function filterByCategory(cat) {
+            state.selectedCategory = cat;
+            state.searchQuery = '';
+            navigateTo('shop');
+        }
+
+        // --- 精選車款（商店） ---
+        function renderShopView() {
+            const cats = ['全部', '掀背鋼砲', '性能轎跑', '都會休旅', '純電未來'];
+            return `
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 fade-in">
+                    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+                        <div>
+                            <h1 class="text-3xl font-extrabold text-obsidian">精選車款展示間</h1>
+                            <p class="text-sm text-slate-500 mt-1">目前共 12 台現車在庫，支援即時搜尋、分類篩選與線上預約訂車</p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button onclick="togglePriceMode()" class="px-3.5 py-2 rounded-xl bg-blue-50 text-royal text-xs font-bold border border-blue-200 hover:bg-blue-100 transition">
+                                <i class="fa-solid fa-repeat mr-1"></i>價格顯示：${state.priceMode === 'deposit' ? '預約訂車金' : '參考全額車價'}
+                            </button>
+                            <select onchange="state.sortBy = this.value; renderCarGrid()" class="px-3.5 py-2 rounded-xl bg-white border border-slate-300 text-xs font-semibold text-obsidian focus:outline-none focus:border-royal">
+                                <option value="default" ${state.sortBy === 'default' ? 'selected' : ''}>預設排序</option>
+                                <option value="price-asc" ${state.sortBy === 'price-asc' ? 'selected' : ''}>價格：低到高</option>
+                                <option value="price-desc" ${state.sortBy === 'price-desc' ? 'selected' : ''}>價格：高到低</option>
+                                <option value="year-desc" ${state.sortBy === 'year-desc' ? 'selected' : ''}>年份：新到舊</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- 分類按鈕列 -->
+                    <div class="flex flex-wrap gap-2 mb-8 pb-4 border-b border-slate-200">
+                        ${cats.map(cat => `
+                            <button onclick="state.selectedCategory = '${cat}'; renderShopView();" class="px-4 py-2 rounded-full text-sm font-semibold transition ${state.selectedCategory === cat ? 'bg-obsidian text-white shadow-sm' : 'bg-white text-slate-600 border border-slate-200 hover:border-royal hover:text-royal'}">
+                                ${cat}
+                            </button>
+                        `).join('')}
+                    </div>
+
+                    <!-- 車款網格容器 -->
+                    <div id="car-grid-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+                </div>
+            `;
+        }
+
+        function renderCarGrid() {
+            const container = document.getElementById('car-grid-container');
+            if (!container) return;
+
+            let filtered = CARS.filter(car => {
+                const matchCat = state.selectedCategory === '全部' || car.category === state.selectedCategory;
+                const q = state.searchQuery.toLowerCase();
+                const matchSearch = !q ||
+                    car.name.toLowerCase().includes(q) ||
+                    car.brand.toLowerCase().includes(q) ||
+                    car.category.toLowerCase().includes(q) ||
+                    String(car.year).includes(q) ||
+                    car.engine.toLowerCase().includes(q);
+                return matchCat && matchSearch;
+            });
+
+            if (state.sortBy === 'price-asc') {
+                filtered.sort((a, b) => getCarDisplayPrice(a) - getCarDisplayPrice(b));
+            } else if (state.sortBy === 'price-desc') {
+                filtered.sort((a, b) => getCarDisplayPrice(b) - getCarDisplayPrice(a));
+            } else if (state.sortBy === 'year-desc') {
+                filtered.sort((a, b) => b.year - a.year);
+            }
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-full py-20 text-center bg-white rounded-3xl border border-slate-200">
+                        <i class="fa-solid fa-car-burst text-4xl text-slate-300 mb-3"></i>
+                        <p class="text-slate-600 font-semibold">找不到符合「${state.searchQuery}」的車款</p>
+                        <button onclick="state.searchQuery=''; state.selectedCategory='全部'; renderShopView();" class="mt-4 px-5 py-2 bg-royal text-white text-sm font-semibold rounded-xl">清除篩選條件</button>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filtered.map(car => renderCarCard(car)).join('');
+        }
+
+        function renderCarCard(car) {
+            const displayPrice = getCarDisplayPrice(car);
+            const priceLabel = state.priceMode === 'deposit' ? '預約訂車金' : '參考車價';
+            return `
+                <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-xl hover:-translate-y-1 transition duration-300 flex flex-col group">
+                    <div class="relative aspect-[16/10] overflow-hidden bg-slate-100 cursor-pointer" onclick="openCarModal('${car.id}')">
+                        <img src="${car.image}" alt="${car.name}" onerror="handleImgError(this, '${car.brand}')" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-obsidian/85 backdrop-blur-xs text-white text-[11px] font-bold">${car.category}</span>
+                        ${car.badge ? `<span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-royal text-white text-[11px] font-bold shadow-sm">${car.badge}</span>` : ''}
+                    </div>
+                    <div class="p-4 sm:p-5 flex-1 flex flex-col">
+                        <div class="flex items-center justify-between text-xs text-slate-500 mb-1.5">
+                            <span class="font-semibold text-royal">${car.year} 年份</span>
+                            <span>${car.mileage}</span>
+                        </div>
+                        <h3 onclick="openCarModal('${car.id}')" class="font-bold text-obsidian text-base leading-snug mb-2 cursor-pointer hover:text-royal transition line-clamp-1">${car.name}</h3>
+                        <p class="text-xs text-slate-500 line-clamp-1 mb-4"><i class="fa-solid fa-engine mr-1 text-slate-400"></i>${car.engine}</p>
+
+                        <div class="mt-auto pt-3 border-t border-slate-100 flex items-end justify-between gap-2">
+                            <div>
+                                <p class="text-[11px] text-slate-400 font-medium">${priceLabel}</p>
+                                <p class="text-lg font-extrabold text-royal leading-tight">${formatPrice(displayPrice)}</p>
+                            </div>
+                            <button onclick="addToCart('${car.id}')" class="px-3.5 py-2.5 rounded-xl bg-obsidian hover:bg-royal text-white text-xs font-bold transition flex items-center gap-1.5 shrink-0">
+                                <i class="fa-solid fa-plus"></i> 加入訂車
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // --- 單一車款詳情 Modal ---
+        function openCarModal(carId) {
+            const car = CARS.find(c => c.id === carId);
+            if (!car) return;
+
+            const allReviews = [...(car.reviews || []), ...(state.customReviews[carId] || [])];
+            const displayPrice = getCarDisplayPrice(car);
+            const priceLabel = state.priceMode === 'deposit' ? '預約訂車金' : '參考全額車價';
+
+            const modalContent = document.getElementById('car-modal-content');
+            modalContent.innerHTML = `
+                <div class="grid grid-cols-1 lg:grid-cols-2">
+                    <div class="bg-slate-900 flex items-center justify-center relative min-h-[260px]">
+                        <img src="${car.image}" alt="${car.name}" onerror="handleImgError(this, '${car.brand}')" class="w-full h-full object-cover">
+                        <span class="absolute bottom-4 left-4 px-3 py-1 bg-obsidian/85 text-white text-xs font-bold rounded-lg">${car.category}</span>
+                    </div>
+                    <div class="p-6 sm:p-8 flex flex-col justify-between space-y-5">
+                        <div>
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="px-2.5 py-0.5 rounded bg-blue-100 text-royal text-xs font-bold">${car.year} 年</span>
+                                <span class="text-xs text-slate-500">里程：${car.mileage}</span>
+                            </div>
+                            <h2 class="text-2xl font-extrabold text-obsidian leading-tight">${car.name}</h2>
+                            <div class="flex items-center gap-2 mt-2">
+                                ${renderStars(car.rating)}
+                                <span class="text-xs text-slate-500">(${allReviews.length} 則車主評價)</span>
+                            </div>
+                            <p class="text-sm text-slate-600 mt-4 leading-relaxed">${car.desc}</p>
+
+                            <!-- 詳細規格表 -->
+                            <div class="grid grid-cols-2 gap-3 mt-5 bg-slate-50 p-4 rounded-2xl border border-slate-200/80 text-xs">
+                                <div><span class="text-slate-400 block">動力系統</span><span class="font-bold text-obsidian">${car.engine}</span></div>
+                                <div><span class="text-slate-400 block">變速箱</span><span class="font-bold text-obsidian">${car.transmission}</span></div>
+                                <div><span class="text-slate-400 block">驅動方式</span><span class="font-bold text-obsidian">${car.drive}</span></div>
+                                <div><span class="text-slate-400 block">輸出 / 續航</span><span class="font-bold text-obsidian">${car.power}</span></div>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div>
+                                <span class="text-xs text-slate-500">${priceLabel}</span>
+                                <div class="text-2xl font-extrabold text-royal">${formatPrice(displayPrice)}</div>
+                                <span class="text-[11px] text-slate-400">${state.priceMode === 'deposit' ? `參考全額車價：${formatPrice(car.fullPrice)}` : `線上預約訂金：${formatPrice(car.deposit)}`}</span>
+                            </div>
+                            <button onclick="addToCart('${car.id}'); closeCarModal();" class="px-6 py-3.5 bg-royal hover:bg-royalHover text-white font-bold rounded-xl shadow-md transition flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-car-side"></i> 加入訂車清單
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 顧客評價區 -->
+                <div class="p-6 sm:p-8 bg-slate-50 border-t border-slate-200">
+                    <h3 class="text-lg font-bold text-obsidian mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-comments text-royal"></i> 車主評價與回饋 (${allReviews.length})
+                    </h3>
+                    <div class="space-y-3 mb-6">
+                        ${allReviews.length === 0 ? '<p class="text-sm text-slate-400">目前尚無評價，歡迎留下您的第一則賞車/購車心得！</p>' : allReviews.map(r => `
+                            <div class="bg-white p-4 rounded-xl border border-slate-200/80 shadow-2xs">
+                                <div class="flex items-center justify-between mb-1">
+                                    <div class="flex items-center gap-2">
+                                        <span class="font-bold text-sm text-obsidian">${r.user}</span>
+                                        ${renderStars(r.rating)}
+                                    </div>
+                                    <span class="text-xs text-slate-400">${r.date}</span>
+                                </div>
+                                <p class="text-sm text-slate-600">${r.comment}</p>
+                            </div>
+                        `).join('')}
+                    </div>
+
+                    <!-- 新增評價表單 -->
+                    <form onsubmit="submitReview(event, '${car.id}')" class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 space-y-3">
+                        <h4 class="text-sm font-bold text-obsidian">撰寫車主評價</h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <input type="text" id="rev-name" required placeholder="您的稱呼（例如：王先生）" class="px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-royal">
+                            <select id="rev-rating" class="px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-royal">
+                                <option value="5">★★★★★ 5 顆星（非常滿意）</option>
+                                <option value="4">★★★★☆ 4 顆星（滿意）</option>
+                                <option value="3">★★★☆☆ 3 顆星（普通）</option>
+                                <option value="2">★★☆☆☆ 2 顆星</option>
+                                <option value="1">★☆☆☆☆ 1 顆星</option>
+                            </select>
+                        </div>
+                        <textarea id="rev-comment" rows="2" required placeholder="分享您的賞車或駕馭體驗..." class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-royal"></textarea>
+                        <button type="submit" class="px-5 py-2 bg-obsidian hover:bg-royal text-white text-sm font-semibold rounded-xl transition">送出評價</button>
+                    </form>
+                </div>
+            `;
+            document.getElementById('car-modal').classList.remove('hidden');
+        }
+
+        function closeCarModal() {
+            document.getElementById('car-modal').classList.add('hidden');
+        }
+
+        function submitReview(e, carId) {
+            e.preventDefault();
+            const user = document.getElementById('rev-name').value.trim();
+            const rating = Number(document.getElementById('rev-rating').value);
+            const comment = document.getElementById('rev-comment').value.trim();
+            const today = new Date().toISOString().split('T')[0];
+
+            if (!state.customReviews[carId]) state.customReviews[carId] = [];
+            state.customReviews[carId].unshift({ user, rating, date: today, comment });
+            saveState();
+            showToast('感謝您的評價，已即時更新！');
+            openCarModal(carId);
+        }
+
+        // --- 關於我們 ---
+        function renderAboutView() {
+            return `
+                <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 fade-in space-y-12">
+                    <div class="text-center space-y-4">
+                        <span class="px-3.5 py-1 rounded-full bg-blue-100 text-royal text-xs font-bold uppercase tracking-wider">Brand Story</span>
+                        <h1 class="text-3xl sm:text-4xl font-extrabold text-obsidian">關於疾風選車 AeroDrive</h1>
+                        <p class="text-slate-600 max-w-2xl mx-auto leading-relaxed">
+                            成立於 2020 年，我們致力於打造「像選購精品一樣透明、安心」的現代化線上購車平台。
+                        </p>
+                    </div>
+
+                    <div class="rounded-3xl overflow-hidden shadow-xl border border-slate-200 aspect-[21/9]">
+                        <img src="https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&w=1200&q=80" alt="疾風選車品牌空間" onerror="handleImgError(this, 'AeroDrive Story')" class="w-full h-full object-cover">
+                    </div>
+
+                    <div class="bg-white p-8 sm:p-10 rounded-3xl border border-slate-200 shadow-xs space-y-5 text-slate-600 leading-relaxed">
+                        <h2 class="text-2xl font-bold text-obsidian">品牌故事與核心理念</h2>
+                        <p>
+                            「疾風選車 AeroDrive」由一群熱愛德系鋼砲、日系精緻工藝與純電科技的汽車工程師與設計師共同創立。過去消費者在買車時，往往面臨資訊不透明、價格不固定與繁瑣的現場流程。我們決定以數位化展示中心的方式，將每台精選車款的年份、里程、動力規格、保養履歷與第三方檢測結果完整公開。
+                        </p>
+                        <p>
+                            無論您是在尋找人生第一台兼顧節能與駕馭樂趣的 Volkswagen Golf、追求極致操控的 BMW 3 系列，或是擁抱未來的 Tesla 與 Porsche 純電車款，疾風選車都能透過線上預約訂金制度，讓您零壓力鎖定心儀現車，並提供全台專車託運到府與 7 天鑑賞安心保障。
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="bg-obsidian text-white p-7 rounded-2xl space-y-3">
+                            <span class="text-electric font-extrabold text-3xl">01</span>
+                            <h3 class="font-bold text-lg">嚴格車源篩選</h3>
+                            <p class="text-sm text-slate-300 leading-relaxed">僅收錄無重大事故、無泡水且具完整原廠或專業保養紀錄之高品質車款。</p>
+                        </div>
+                        <div class="bg-obsidian text-white p-7 rounded-2xl space-y-3">
+                            <span class="text-electric font-extrabold text-3xl">02</span>
+                            <h3 class="font-bold text-lg">200 項專業整備</h3>
+                            <p class="text-sm text-slate-300 leading-relaxed">由認證技師團隊進行底盤、引擎、電系與內外裝深層美容整備，確保最佳交車狀態。</p>
+                        </div>
+                        <div class="bg-obsidian text-white p-7 rounded-2xl space-y-3">
+                            <span class="text-electric font-extrabold text-3xl">03</span>
+                            <h3 class="font-bold text-lg">透明售後與保固</h3>
+                            <p class="text-sm text-slate-300 leading-relaxed">交車即享一年或兩萬公里核心系統保固，並提供專屬線上顧問隨時為您服務。</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // --- 聯絡我們 ---
+        function renderContactView() {
+            return `
+                <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 fade-in">
+                    <div class="text-center mb-12 space-y-2">
+                        <h1 class="text-3xl font-extrabold text-obsidian">聯絡我們 / 預約賞車</h1>
+                        <p class="text-slate-500">歡迎填寫以下表單預約專屬顧問賞車試駕，我們將於 24 小時內與您聯繫。</p>
+                    </div>
+                    <div class="grid grid-cols-1 lg:grid-cols-5 gap-8">
+                        <div class="lg:col-span-2 bg-obsidian text-white p-8 rounded-3xl space-y-6">
+                            <h2 class="text-xl font-bold">旗艦展示中心資訊</h2>
+                            <div class="space-y-4 text-sm text-slate-300">
+                                <div class="flex gap-3">
+                                    <i class="fa-solid fa-location-dot text-electric mt-1"></i>
+                                    <div><strong class="text-white block">展示中心地址</strong>高雄市前鎮區中華五路 789 號</div>
+                                </div>
+                                <div class="flex gap-3">
+                                    <i class="fa-solid fa-phone text-electric mt-1"></i>
+                                    <div><strong class="text-white block">預約專線</strong>(07) 812-6688</div>
+                                </div>
+                                <div class="flex gap-3">
+                                    <i class="fa-solid fa-envelope text-electric mt-1"></i>
+                                    <div><strong class="text-white block">客服信箱</strong>service@aerodrive.tw</div>
+                                </div>
+                                <div class="flex gap-3">
+                                    <i class="fa-regular fa-clock text-electric mt-1"></i>
+                                    <div><strong class="text-white block">營業時間</strong>每日 10:00 - 20:30</div>
+                                </div>
+                            </div>
+                        </div>
+                        <form onsubmit="handleContactSubmit(event)" class="lg:col-span-3 bg-white p-8 rounded-3xl border border-slate-200 shadow-sm space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-600 mb-1">姓名 *</label>
+                                    <input type="text" required placeholder="請輸入您的姓名" class="w-full px-4 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-royal">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-600 mb-1">聯絡電話 *</label>
+                                    <input type="tel" required placeholder="09xx-xxx-xxx" class="w-full px-4 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-royal">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">Email *</label>
+                                <input type="email" required placeholder="name@example.com" class="w-full px-4 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-royal">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">想預約的車款 / 詢問內容 *</label>
+                                <textarea rows="4" required placeholder="例如：我想預約本週六下午賞車 Volkswagen Golf 280 eTSI Style..." class="w-full px-4 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-royal"></textarea>
+                            </div>
+                            <button type="submit" class="w-full sm:w-auto px-8 py-3 bg-royal hover:bg-royalHover text-white font-bold rounded-xl shadow-md transition">
+                                送出預約表單
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            `;
+        }
+
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            e.target.reset();
+            showToast('已收到您的預約賞車訊息，專屬顧問將儘快聯繫您！');
+        }
+
+        // ==========================================
+        // 5. 購物車與優惠券邏輯
+        // ==========================================
+        function addToCart(carId) {
+            const car = CARS.find(c => c.id === carId);
+            if (!car) return;
+
+            const price = getCarDisplayPrice(car);
+            const modeLabel = state.priceMode === 'deposit' ? '預約訂車金' : '參考全額車價';
+            const existing = state.cart.find(item => item.id === carId && item.mode === modeLabel);
+
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                state.cart.push({ id: car.id, name: car.name, image: car.image, price, mode: modeLabel, qty: 1 });
+            }
+            saveState();
+            updateCartBadge();
+            renderCartDrawer();
+            showToast(`已將「${car.name}」加入訂車清單`);
+        }
+
+        function updateCartQty(index, delta) {
+            state.cart[index].qty += delta;
+            if (state.cart[index].qty <= 0) state.cart.splice(index, 1);
+            saveState();
+            updateCartBadge();
+            renderCartDrawer();
+        }
+
+        function removeFromCart(index) {
+            state.cart.splice(index, 1);
+            saveState();
+            updateCartBadge();
+            renderCartDrawer();
+        }
+
+        function updateCartBadge() {
+            const totalQty = state.cart.reduce((sum, i) => sum + i.qty, 0);
+            document.getElementById('cart-badge').textContent = totalQty;
+            const dCount = document.getElementById('drawer-cart-count');
+            if (dCount) dCount.textContent = `${totalQty} 台`;
+        }
+
+        function openCartDrawer() {
+            renderCartDrawer();
+            const backdrop = document.getElementById('cart-backdrop');
+            const drawer = document.getElementById('cart-drawer');
+            backdrop.classList.remove('hidden');
+            setTimeout(() => {
+                backdrop.classList.remove('opacity-0');
+                drawer.classList.remove('translate-x-full');
+            }, 10);
+        }
+
+        function closeCartDrawer() {
+            const backdrop = document.getElementById('cart-backdrop');
+            const drawer = document.getElementById('cart-drawer');
+            backdrop.classList.add('opacity-0');
+            drawer.classList.add('translate-x-full');
+            setTimeout(() => backdrop.classList.add('hidden'), 300);
+        }
+
+        function getCartTotals() {
+            const subtotal = state.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+            let discount = 0;
+            if (state.appliedCoupon === 'WELCOME9') {
+                discount = Math.round(subtotal * 0.1);
+            } else if (state.appliedCoupon === 'SAVE5000') {
+                discount = Math.min(5000, subtotal);
+            }
+            return { subtotal, discount, totalAfterDiscount: Math.max(0, subtotal - discount) };
+        }
+
+        function applyCoupon() {
+            const input = document.getElementById('coupon-input');
+            const code = input.value.trim().toUpperCase();
+            const msg = document.getElementById('coupon-message');
+            if (code === 'WELCOME9' || code === 'SAVE5000') {
+                state.appliedCoupon = code;
+                saveState();
+                msg.textContent = `已套用優惠碼「${code}」`;
+                msg.className = 'text-xs text-emerald-700 font-semibold';
+                msg.classList.remove('hidden');
+                renderCartDrawer();
+                showToast(`優惠碼「${code}」套用成功！`, 'info');
+            } else {
+                msg.textContent = '無效的優惠碼，請輸入 WELCOME9 或 SAVE5000';
+                msg.className = 'text-xs text-red-600';
+                msg.classList.remove('hidden');
+            }
+        }
+
+        function removeCoupon() {
+            state.appliedCoupon = '';
+            saveState();
+            renderCartDrawer();
+        }
+
+        function renderCartDrawer() {
+            const container = document.getElementById('cart-items-container');
+            const checkoutBtn = document.getElementById('checkout-btn');
+            updateCartBadge();
+
+            if (state.cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-16 text-slate-400">
+                        <i class="fa-solid fa-car text-4xl mb-3 opacity-40"></i>
+                        <p class="text-sm font-medium">訂車清單目前是空的</p>
+                        <button onclick="closeCartDrawer(); navigateTo('shop');" class="mt-4 px-5 py-2 bg-royal text-white text-xs font-bold rounded-xl">前往挑選車款</button>
+                    </div>
+                `;
+                checkoutBtn.disabled = true;
+            } else {
+                checkoutBtn.disabled = false;
+                container.innerHTML = state.cart.map((item, idx) => `
+                    <div class="flex gap-3 p-3 bg-slate-50 rounded-2xl border border-slate-200/80">
+                        <img src="${item.image}" alt="${item.name}" onerror="handleImgError(this, 'Car')" class="w-20 h-16 object-cover rounded-xl shrink-0">
+                        <div class="flex-1 min-w-0">
+                            <h4 class="font-bold text-sm text-obsidian truncate">${item.name}</h4>
+                            <span class="text-[11px] text-slate-500">${item.mode}</span>
+                            <div class="flex items-center justify-between mt-2">
+                                <span class="text-sm font-extrabold text-royal">${formatPrice(item.price)}</span>
+                                <div class="flex items-center gap-1.5">
+                                    <button onclick="updateCartQty(${idx}, -1)" class="w-6 h-6 rounded-lg bg-white border border-slate-300 text-xs hover:bg-slate-100">-</button>
+                                    <span class="text-xs font-bold w-5 text-center">${item.qty}</span>
+                                    <button onclick="updateCartQty(${idx}, 1)" class="w-6 h-6 rounded-lg bg-white border border-slate-300 text-xs hover:bg-slate-100">+</button>
+                                    <button onclick="removeFromCart(${idx})" class="ml-1 text-slate-400 hover:text-red-600 text-xs"><i class="fa-solid fa-trash"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            const { subtotal, discount, totalAfterDiscount } = getCartTotals();
+            document.getElementById('cart-subtotal').textContent = formatPrice(subtotal);
+            document.getElementById('cart-total').textContent = formatPrice(totalAfterDiscount);
+
+            const discountRow = document.getElementById('cart-discount-row');
+            if (discount > 0) {
+                discountRow.classList.remove('hidden');
+                document.getElementById('applied-coupon-code').textContent = state.appliedCoupon;
+                document.getElementById('cart-discount').textContent = `-${formatPrice(discount)}`;
+            } else {
+                discountRow.classList.add('hidden');
+            }
+        }
+
+        function goToCheckout() {
+            if (state.cart.length === 0) return;
+            closeCartDrawer();
+            navigateTo('checkout');
+        }
+
+        // ==========================================
+        // 6. 結帳流程視圖
+        // ==========================================
+        function renderCheckoutView() {
+            const { subtotal, discount, totalAfterDiscount } = getCartTotals();
+            return `
+                <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 fade-in">
+                    <button onclick="navigateTo('shop')" class="text-sm text-slate-500 hover:text-royal mb-6 inline-flex items-center gap-1.5">
+                        <i class="fa-solid fa-arrow-left"></i> 返回繼續選車
+                    </button>
+                    <h1 class="text-3xl font-extrabold text-obsidian mb-8">線上預約訂車結帳</h1>
+
+                    <form onsubmit="submitOrder(event)" class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                        <div class="lg:col-span-2 space-y-6">
+                            <!-- 買家資料 -->
+                            <div class="bg-white p-6 rounded-2xl border border-slate-200 space-y-4">
+                                <h2 class="font-bold text-lg text-obsidian flex items-center gap-2"><i class="fa-solid fa-user text-royal"></i> 購買人資訊</h2>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-600 mb-1">姓名 *</label>
+                                        <input type="text" id="co-name" required value="王小明" class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-royal">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-600 mb-1">電話 *</label>
+                                        <input type="tel" id="co-phone" required value="0912-345-678" class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-royal">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-600 mb-1">Email *</label>
+                                    <input type="email" id="co-email" required value="ming@example.com" class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-royal">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-600 mb-1">地址 / 取車備註 *</label>
+                                    <input type="text" id="co-address" required value="高雄市前鎮區中華五路789號" class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-royal">
+                                </div>
+                            </div>
+
+                            <!-- 配送方式 -->
+                            <div class="bg-white p-6 rounded-2xl border border-slate-200 space-y-3">
+                                <h2 class="font-bold text-lg text-obsidian flex items-center gap-2"><i class="fa-solid fa-truck text-royal"></i> 交車 / 配送方式</h2>
+                                <label class="flex items-center justify-between p-4 rounded-xl border border-slate-200 cursor-pointer hover:border-royal transition">
+                                    <div class="flex items-center gap-3">
+                                        <input type="radio" name="shipping" value="pickup" checked onchange="updateCheckoutSummary()" class="accent-royal w-4 h-4">
+                                        <div>
+                                            <p class="font-bold text-sm text-obsidian">展示中心自取</p>
+                                            <p class="text-xs text-slate-500">親臨高雄旗艦展示中心專人交車</p>
+                                        </div>
+                                    </div>
+                                    <span class="font-bold text-sm text-emerald-700">免運費</span>
+                                </label>
+                                <label class="flex items-center justify-between p-4 rounded-xl border border-slate-200 cursor-pointer hover:border-royal transition">
+                                    <div class="flex items-center gap-3">
+                                        <input type="radio" name="shipping" value="delivery" onchange="updateCheckoutSummary()" class="accent-royal w-4 h-4">
+                                        <div>
+                                            <p class="font-bold text-sm text-obsidian">專車託運到府</p>
+                                            <p class="text-xs text-slate-500">專業拖車全台安心送達指定地址</p>
+                                        </div>
+                                    </div>
+                                    <span class="font-bold text-sm text-obsidian">${formatPrice(SHIPPING_FEE_DELIVERY)}</span>
+                                </label>
+                            </div>
+
+                            <!-- 付款方式 -->
+                            <div class="bg-white p-6 rounded-2xl border border-slate-200 space-y-3">
+                                <h2 class="font-bold text-lg text-obsidian flex items-center gap-2"><i class="fa-solid fa-credit-card text-royal"></i> 付款方式（模擬）</h2>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                    <label class="p-3.5 rounded-xl border border-slate-200 cursor-pointer hover:border-royal flex items-center gap-2 text-sm font-semibold">
+                                        <input type="radio" name="payment" value="線上刷卡（模擬）" checked class="accent-royal"> 線上刷卡
+                                    </label>
+                                    <label class="p-3.5 rounded-xl border border-slate-200 cursor-pointer hover:border-royal flex items-center gap-2 text-sm font-semibold">
+                                        <input type="radio" name="payment" value="銀行轉帳匯款" class="accent-royal"> 銀行轉帳
+                                    </label>
+                                    <label class="p-3.5 rounded-xl border border-slate-200 cursor-pointer hover:border-royal flex items-center gap-2 text-sm font-semibold">
+                                        <input type="radio" name="payment" value="到店現金/刷卡" class="accent-royal"> 到店付款
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 訂單摘要 -->
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200 h-fit space-y-4 sticky top-24">
+                            <h2 class="font-bold text-lg text-obsidian">訂單摘要</h2>
+                            <div class="space-y-2 text-sm max-h-48 overflow-y-auto pr-1">
+                                ${state.cart.map(i => `
+                                    <div class="flex justify-between gap-2 text-xs">
+                                        <span class="text-slate-600 truncate">${i.name} × ${i.qty}</span>
+                                        <span class="font-bold text-obsidian shrink-0">${formatPrice(i.price * i.qty)}</span>
+                                    </div>
+                                `).join('')}
+                            </div>
+                            <div class="border-t border-slate-200 pt-3 space-y-2 text-sm">
+                                <div class="flex justify-between text-slate-600"><span>小計</span><span>${formatPrice(subtotal)}</span></div>
+                                ${discount > 0 ? `<div class="flex justify-between text-emerald-700 font-semibold"><span>優惠券 (${state.appliedCoupon})</span><span>-${formatPrice(discount)}</span></div>` : ''}
+                                <div class="flex justify-between text-slate-600"><span>運費</span><span id="co-shipping-fee">免運費</span></div>
+                                <div class="flex justify-between text-lg font-extrabold text-obsidian pt-2 border-t border-slate-200">
+                                    <span>應付總額</span>
+                                    <span id="co-final-total" class="text-royal">${formatPrice(totalAfterDiscount)}</span>
+                                </div>
+                            </div>
+                            <button type="submit" class="w-full py-3.5 bg-royal hover:bg-royalHover text-white font-bold rounded-xl shadow-md transition">
+                                確認送出訂單
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            `;
+        }
+
+        function updateCheckoutSummary() {
+            const { totalAfterDiscount } = getCartTotals();
+            const isDelivery = document.querySelector('input[name="shipping"]:checked')?.value === 'delivery';
+            const fee = isDelivery ? SHIPPING_FEE_DELIVERY : 0;
+            document.getElementById('co-shipping-fee').textContent = fee === 0 ? '免運費' : formatPrice(fee);
+            document.getElementById('co-final-total').textContent = formatPrice(totalAfterDiscount + fee);
+        }
+
+        function submitOrder(e) {
+            e.preventDefault();
+            const { discount, totalAfterDiscount } = getCartTotals();
+            const isDelivery = document.querySelector('input[name="shipping"]:checked').value === 'delivery';
+            const shippingFee = isDelivery ? SHIPPING_FEE_DELIVERY : 0;
+            const shippingMethod = isDelivery ? '專車託運到府' : '展示中心自取';
+            const paymentMethod = document.querySelector('input[name="payment"]:checked').value;
+
+            const now = new Date();
+            const orderId = `AD-${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}-${String(state.orders.length + 1).padStart(2, '0')}`;
+            const dateStr = `${now.toISOString().split('T')[0]} ${now.toTimeString().slice(0, 5)}`;
+
+            const newOrder = {
+                id: orderId,
+                date: dateStr,
+                customer: {
+                    name: document.getElementById('co-name').value.trim(),
+                    phone: document.getElementById('co-phone').value.trim(),
+                    email: document.getElementById('co-email').value.trim(),
+                    address: document.getElementById('co-address').value.trim()
+                },
+                items: state.cart.map(i => ({ id: i.id, name: i.name, mode: i.mode, price: i.price, qty: i.qty })),
+                shippingMethod,
+                shippingFee,
+                paymentMethod,
+                coupon: state.appliedCoupon,
+                discount,
+                total: totalAfterDiscount + shippingFee,
+                status: '待處理'
+            };
+
+            state.orders.unshift(newOrder);
+            state.cart = [];
+            state.appliedCoupon = '';
+            saveState();
+            updateCartBadge();
+            showToast(`訂單 ${orderId} 建立成功！`);
+            navigateTo('orders');
+        }
+
+        // ==========================================
+        // 7. 訂單管理頁面（含 3 筆預設訂單與狀態處理）
+        // ==========================================
+        function renderOrdersView() {
+            const statusColor = (status) => {
+                if (status === '已完成') return 'bg-emerald-100 text-emerald-800 border-emerald-200';
+                if (status === '處理中 / 整備中') return 'bg-blue-100 text-royal border-blue-200';
+                return 'bg-amber-100 text-amber-800 border-amber-200';
+            };
+
+            return `
+                <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 fade-in">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+                        <div>
+                            <h1 class="text-3xl font-extrabold text-obsidian">訂單管理與狀態處理</h1>
+                            <p class="text-sm text-slate-500 mt-1">目前共 ${state.orders.length} 筆訂單紀錄，可直接切換訂單狀態並自動儲存</p>
+                        </div>
+                        <button onclick="navigateTo('shop')" class="px-5 py-2.5 bg-obsidian hover:bg-royal text-white text-sm font-bold rounded-xl transition self-start sm:self-auto">
+                            <i class="fa-solid fa-plus mr-1.5"></i>新增預約訂車
+                        </button>
+                    </div>
+
+                    <div class="space-y-5">
+                        ${state.orders.map((order, idx) => `
+                            <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+                                <div class="p-4 sm:p-5 bg-slate-50 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                    <div class="flex flex-wrap items-center gap-3">
+                                        <span class="font-extrabold text-obsidian text-sm sm:text-base">${order.id}</span>
+                                        <span class="text-xs text-slate-500">${order.date}</span>
+                                        <span class="px-3 py-1 rounded-full text-xs font-bold border ${statusColor(order.status)}">${order.status}</span>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <label class="text-xs font-semibold text-slate-500">更新狀態：</label>
+                                        <select onchange="updateOrderStatus(${idx}, this.value)" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-bold text-obsidian focus:outline-none focus:border-royal">
+                                            <option value="待處理" ${order.status === '待處理' ? 'selected' : ''}>待處理</option>
+                                            <option value="處理中 / 整備中" ${order.status === '處理中 / 整備中' ? 'selected' : ''}>處理中 / 整備中</option>
+                                            <option value="已完成" ${order.status === '已完成' ? 'selected' : ''}>已完成</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="p-4 sm:p-6 grid grid-cols-1 md:grid-cols-3 gap-6">
+                                    <div class="md:col-span-2 space-y-2">
+                                        <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider">訂購車款明細</h4>
+                                        ${order.items.map(i => `
+                                            <div class="flex justify-between items-center text-sm bg-slate-50 px-3.5 py-2.5 rounded-xl border border-slate-100">
+                                                <div>
+                                                    <span class="font-bold text-obsidian">${i.name}</span>
+                                                    <span class="text-xs text-slate-500 ml-2">(${i.mode} × ${i.qty})</span>
+                                                </div>
+                                                <span class="font-bold text-royal">${formatPrice(i.price * i.qty)}</span>
+                                            </div>
+                                        `).join('')}
+                                        <div class="text-xs text-slate-500 pt-2 flex flex-wrap gap-x-4 gap-y-1">
+                                            <span><strong>購買人：</strong>${order.customer.name}（${order.customer.phone}）</span>
+                                            <span><strong>交車方式：</strong>${order.shippingMethod}</span>
+                                            <span><strong>付款方式：</strong>${order.paymentMethod}</span>
+                                        </div>
+                                    </div>
+                                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-100 flex flex-col justify-between space-y-2 text-sm">
+                                        <div class="space-y-1 text-xs">
+                                            <div class="flex justify-between text-slate-500"><span>運費</span><span>${order.shippingFee === 0 ? '免運費' : formatPrice(order.shippingFee)}</span></div>
+                                            ${order.discount > 0 ? `<div class="flex justify-between text-emerald-700 font-semibold"><span>優惠折扣 (${order.coupon})</span><span>-${formatPrice(order.discount)}</span></div>` : ''}
+                                        </div>
+                                        <div class="flex justify-between items-end pt-2 border-t border-slate-200">
+                                            <span class="text-xs font-bold text-slate-600">訂單總額</span>
+                                            <span class="text-lg font-extrabold text-royal">${formatPrice(order.total)}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function updateOrderStatus(index, newStatus) {
+            state.orders[index].status = newStatus;
+            saveState();
+            renderPage();
+            showToast(`訂單 ${state.orders[index].id} 已更新為「${newStatus}」`);
+        }
+
+        // ==========================================
+        // 8. 初始化啟動
+        // ==========================================
+        window.onload = function () {
+            renderPage();
+            updateCartBadge();
+        };
+    </script>
+</body>
+</html>
